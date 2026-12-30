@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 870 174">
+ <defs>
+  <linearGradient id="ivory" x2="0" y2="1">
+    <stop stop-color="white"/><stop offset=".65" stop-color="#fff9ea"/><stop offset="1" stop-color="#ffdfbf"/>
+  </linearGradient>
+  <linearGradient id="honey" x2="0" y2="1">
+    <stop stop-color="#ffe76b"/><stop offset=".65" stop-color="#ffb43e"/><stop offset="1" stop-color="#ff9136"/>
+  </linearGradient>
+  <g id="mochi" fill="none">
+    <path transform="translate(32 54) rotate(-10 35 38)" d="M33 1Q25 42 26 55C27 85 84 79 67 43M7 13Q24 17 49 14M4 38Q26 42 45 39"/>
+    <path transform="translate(124 43) rotate(-4 35 38)" d="M5 17Q28 19 65 13M29 1L19 44C74 19 86 78 29 73"/>
+    <path transform="translate(214 32) rotate(-9 35 38)" d="M4 27C97 -9 89 69 27 67"/>
+    <path transform="translate(306 25) rotate(-5 35 38)" d="M9 13Q39 13 62 8M4 37Q40 37 68 32M31 0Q40 24 54 51M14 57Q6 77 52 72"/>
+  </g>
+  <g id="ham" fill="none">
+    <path transform="translate(411 21) rotate(3 35 38)" d="M24 18Q21 48 3 67M55 18Q70 42 77 66"/>
+    <path transform="translate(512 26) rotate(-3 35 38)" d="M39 4L11 65L67 60M55 39L73 69"/>
+    <path transform="translate(610 35) rotate(5 35 38)" d="M7 11H62Q52 53 5 70M42 46L70 71"/>
+    <path transform="translate(705 45) rotate(10 35 38)" d="M30 3Q22 26 4 37M27 15H68Q64 58 21 75M24 36L49 51"/>
+    <path transform="translate(791 72) rotate(11 30 30)" d="M2 31L51 31.1"/>
+  </g>
+  <g id="all"><use xlink:href="#mochi"/><use xlink:href="#ham"/></g>
+  <g id="ear" stroke-width="5"><circle r="16" fill="#ffb240" stroke="#fffced" stroke-width="18"/><circle r="16" fill="#ffb240" stroke="#64351f"/><circle r="8.5" fill="#ff9282" stroke="#ba6035" stroke-width="2.5"/></g>
+ </defs>
+ <g stroke-linejoin="round" stroke-linecap="round">
+   <use xlink:href="#all" stroke="#b06837" stroke-width="48" opacity=".26" y="8"/>
+   <use xlink:href="#all" stroke="#fffdf0" stroke-width="48" y="3"/>
+   <use xlink:href="#all" stroke="#fffdf0" stroke-width="48"/>
+   <use xlink:href="#ear" x="428" y="26"/><use xlink:href="#ear" x="476" y="25"/>
+   <use xlink:href="#all" stroke="#67341e" stroke-width="36" y="5"/>
+   <use xlink:href="#all" stroke="#67341e" stroke-width="36"/>
+   <use xlink:href="#mochi" stroke="#e9a36e" stroke-width="19" y="3"/>
+   <use xlink:href="#mochi" stroke="url(#ivory)" stroke-width="19"/>
+   <use xlink:href="#ham" stroke="#e9692b" stroke-width="22" y="4"/>
+   <use xlink:href="#ham" stroke="url(#honey)" stroke-width="22"/>
+   <path stroke="white" stroke-width="4.5" opacity=".8" fill="none" d="M431 37l-1 7M464 34l3 4M545 28l-4 8M626 39l10 1M733 46l-3 4M797 98l9 2"/>
+ </g>
+</svg>

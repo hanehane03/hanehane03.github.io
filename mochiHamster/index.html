@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>もちつきハムスター</title>
+  <meta name="google-adsense-account" content="ca-pub-8040769124518662">
+  <meta name="description" content="餅つき機に近づくハムスターをタップで救出！ 30秒でおもちが完成する、5段階の難易度で遊べるブラウザゲームです。">
+  <link rel="icon" href="gold.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main id="game" data-scene="home">
+  <div id="petals" aria-hidden="true"></div>
+  <div id="intro">
+    <h1><img src="logo.svg" alt="もちつきハムスター"></h1>
+    <div class="mascot left"></div>
+    <div class="mascot right"></div>
+    <div class="twinkles"></div>
+    <div class="actions">
+      <div id="levels" role="group" aria-label="難易度"></div>
+      <button class="primary" id="start"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M3 5Q3 -1 9 2L25 13Q29 16 25 19L9 30Q3 33 3 27Z" fill="currentColor"/></svg>ゲームスタート</button>
+      <p class="hint"><svg viewBox="0 0 36 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 6l3 2m4-6 1 3m8-2-2 3M3 15h3"/><path d="M14 32C9 28 4 23 6 21Q8 18 13 23V11Q13 7 18 10V18Q20 14 23 18Q26 16 28 20Q34 19 31 28L29 33Z" fill="#fff9e9"/></g></svg>ハムスターをタップして、おもちを守ろう！</p>
+    </div>
+  </div>
+  <section id="hud" aria-label="ゲームの状況" hidden>
+    <div class="meter panel"><div><span id="level"></span>おもちの完成度 <b id="percent">0%</b></div><div class="track"><div id="fill"></div></div></div>
+    <div class="score panel"><span id="mini"></span><span>救出</span><b id="count">0</b>匹</div>
+  </section>
+  <div id="maker" aria-hidden="true">
+    <div id="steam"><i></i><i></i><i></i></div>
+    <div id="pot"></div>
+  </div>
+  <div id="field"></div>
+  <nav aria-label="ゲーム設定">
+    <button class="round" id="audio" aria-label="効果音" aria-pressed="true" title="効果音">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11H9L16 5V27L9 21H4Z" fill="currentColor"/>
+        <path class="on" d="M21 11Q25 16 21 21M25 7Q33 16 25 25"/><path class="off" d="M21 12l8 8m0-8-8 8"/></svg>
+    </button>
+    <button class="round" id="help" aria-label="あそびかた" title="あそびかた"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11C9 2 23 2 23 10Q23 14 18 16Q16 17 16 20" stroke-width="4.7"/><circle cx="16" cy="26.5" r="2.6" fill="currentColor" stroke="none"/></svg></button>
+    <button class="round" id="pause" aria-label="一時停止" title="一時停止" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7V25M21 7V25" stroke-width="6"/></svg></button>
+  </nav>
+  <dialog aria-labelledby="heading">
+    <div class="sheet">
+      <div id="portrait"></div>
+      <h2 id="heading"></h2>
+      <div id="message"></div>
+      <button class="primary" id="next"></button>
+      <button id="back">タイトルにもどる</button>
+    </div>
+  </dialog>
+  <section id="results" hidden aria-labelledby="result-title">
+    <div class="result-page">
+      <article class="result-card">
+        <div id="reward" aria-hidden="true"></div>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="summary"></p>
+        <dl class="stats">
+          <div><dt>難易度</dt><dd id="played"></dd></div>
+          <div><dt>救出</dt><dd id="saved"></dd></div>
+          <div><dt>完成度</dt><dd id="progress"></dd></div>
+        </dl>
+        <button class="primary" id="retry">もう一度あそぶ</button>
+        <button id="home">タイトルにもどる</button>
+      </article>
+      <section class="tips" aria-labelledby="tip-title">
+        <h3 id="tip-title"></h3>
+        <p id="tip"></p>
+      </section>
+      <!-- Reserved for a separately approved result banner. No ad request is made. -->
+      <aside id="result-banner" aria-label="広告" hidden>
+        <span>広告</span>
+        <div id="banner-slot"></div>
+      </aside>
+      <footer><a href="../privacy.html">プライバシーポリシー</a></footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>

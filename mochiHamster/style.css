@@ -1,0 +1,198 @@
+* { box-sizing: border-box }
+:root { --ink: #60331f; --cream: #fff8de; --accent: #ee4935; --unit: min(1dvh, .74vw); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; font-weight: 850 }
+body, h1, h2, p { margin: 0 }
+body { background: #ffd899; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; padding: 0 }
+button:focus-visible { outline: 4px solid #258c9a; outline-offset: 5px }
+[hidden] { display: none !important }
+svg, img { width: 100%; display: block; overflow: visible; pointer-events: none }
+#game { position: relative; isolation: isolate; height: 100vh; height: 100dvh; overflow: hidden; background: url(kitchen.webp) center / max(100%, 144dvh) 100% no-repeat; touch-action: none }
+nav { display: flex; position: absolute; right: max(2.4vw,env(safe-area-inset-right)); top: max(2.7dvh,env(safe-area-inset-top)); gap: 1.6vmin; z-index: 5 }
+.round, .panel { background: #fff9e3; border: max(2.5px, .39vmin) solid var(--ink); box-shadow: inset 0 -4px #f4ce91, inset 0 3px white, 0 3px #753a23, 0 6px 0 #a5623244 }
+.round { display: grid; place-items: center; width: clamp(40px, 6.8vmin, 70px); aspect-ratio: 1; border-radius: 50%; transition: transform .16s }
+.round svg { width: 66%; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 3 }
+#audio[aria-pressed=true] .off, #audio[aria-pressed=false] .on { display: none }
+h1 { width: calc(109 * var(--unit)); position: absolute; left: 50%; top: 21%; transform: translate(-50%, -50%) rotate(-1.5deg); filter: drop-shadow(0 .4vmin 0 #c0734029) }
+#maker, .mascot { position: absolute; bottom: 26%; left: 50%; transform: translateX(-50%); width: calc(49 * var(--unit)); pointer-events: none }
+#maker::before, .mascot::before, .visitor::before { content: ""; bottom: 1%; width: 96%; height: 14%; border-radius: 50%; background: #ba632f55; position: absolute; left: 2%; box-shadow: 0 .6vmin 0 .2vmin #bd77331f }
+#pot, .ham { position: relative }
+#mochi, #pot, .mascot .ham, .blink { transform-box: fill-box; transform-origin: 50% 100% }
+#mochi { animation: knead 1.8s ease-in-out infinite }
+#game[data-scene=home] #mochi { animation: rest 2.2s ease-in-out infinite }
+@keyframes rest { 50% { transform: scale(1.045,.94) } }
+.blink { transform-origin: center; animation: blink 4s infinite }
+#steam { position: absolute; left: 26%; width: 48%; height: 40%; top: -12%; display: flex; justify-content: space-around }
+#steam i { width: 16%; height: 60%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 96'%3E%3Cpath d='M25 89C-13 58 48 40 16 7' stroke='%23fff' fill='none' stroke-linecap='round' stroke-width='12'/%3E%3C/svg%3E") center/contain no-repeat; animation: steam 2s ease-in-out infinite; opacity: 0 }
+#steam i:nth-child(2) { animation-delay: -1.35s }
+#steam i:nth-child(3) { animation-delay: -.65s }
+.mascot { width: calc(29 * var(--unit)); bottom: 25.6% }
+.mascot.left { margin-left: calc(-40 * var(--unit)) }
+.mascot.right { margin-left: calc(40 * var(--unit)); width: calc(27.6 * var(--unit)); bottom: 27.5% }
+.mascot::before { width: 81%; left: 10%; bottom: 0 }
+.mascot .ham { animation: breathe 2.7s infinite ease-in-out }
+.mascot.right .ham { animation-delay: -1s }
+.mascot::before, .visitor::before { background: radial-gradient(ellipse,#85401e80,transparent 70%); box-shadow: none; left: 0; width: 100%; height: 19%; bottom: -6% }
+.ham { aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 2px #79340840) }
+.flip { scale: -1 1 }
+.spark { position: absolute; width: calc(4.2 * var(--unit)); animation: shine 1.9s infinite ease-in-out }
+.spark:nth-child(1) { top: 39%; left: calc(50% - 33 * var(--unit)) }
+.spark:nth-child(2) { top: 47%; left: calc(50% - 54 * var(--unit)); width: calc(2.8 * var(--unit)); animation-delay: -1.3s }
+.spark:nth-child(3) { top: 36%; left: calc(50% + 33 * var(--unit)); width: calc(3 * var(--unit)); animation-delay: -.9s }
+.spark:nth-child(4) { top: 51%; left: calc(50% + 53 * var(--unit)); animation-delay: -.6s }
+.spark:nth-child(5) { top: 67%; left: calc(50% + 26 * var(--unit)); width: calc(2.5 * var(--unit)); animation-delay: -.5s }
+.petal { position: absolute; top: -6%; width: 2.5vmin; height: 1.5vmin; background: linear-gradient(45deg,#ffad9c,#ffe3d9); border-radius: 90% 5% 90% 10%; animation: drift linear infinite; opacity: .85 }
+.actions { position: absolute; left: 50%; top: 72.5%; transform: translateX(-50%); text-align: center; white-space: nowrap; z-index: 2 }
+#levels { display: flex; justify-content: center; gap: min(1.1dvh,1.1vw); margin: 0 auto 2.25dvh; font-size: min(2.48dvh,3.55vw); width: min(80dvh,95vw) }
+#levels button { position: relative; flex: 1; height: 6dvh; border: max(2px,.33vmin) solid var(--ink); border-radius: 2em; background: #fff8df; box-shadow: inset 0 -.18em #f5ce90, inset 0 .14em white, 0 .13em #83421d; padding: 0 .2em .14em }
+#levels button:last-child { flex: 1.23 }
+#levels button[aria-pressed=true] { background: #ffbd38; box-shadow: inset 0 -.18em #ed8a24, inset 0 .14em #ffe993, 0 .13em #83421d }
+#levels button[aria-pressed=true]::after { content: ""; position: absolute; top: -.74em; left: 50%; transform: translateX(-50%) rotate(45deg); width: .53em; height: .53em; background: var(--ink); border-bottom-right-radius: .12em }
+#levels button:focus-visible { outline: 3px solid #056773; outline-offset: 3px }
+#start { font-size: min(3.95dvh,6.2vw) }
+.actions .hint { margin-top: 2dvh; font-size: min(2.2dvh,3.55vw) }
+#game[data-scene=home] #maker { bottom: 30.5%; width: min(44dvh,40vw) }
+.mascot.left, .mascot.right { bottom: 31% }
+#level { background: #ffdc88; padding: .15em .65em; border-radius: 1em; font-size: .84em }
+@media (hover: hover) {
+  #levels button:hover { filter: brightness(1.04); transform: translateY(-1px) }
+}
+.primary { display: flex; align-items: center; justify-content: center; gap: .4em; padding: 0 1.42em .08em; height: 2.4em; margin: 0 auto; border-radius: 5em; border: max(3px,.115em) solid var(--ink); background: linear-gradient(#ff7960 0%,#ff5742 48%,#f54a30 100%); box-shadow: inset 0 .12em #ffac83, inset 0 -.12em #d93622, 0 .13em #82351a, 0 .23em .03em #ad642951; color: white; text-shadow: 0 .08em #ba371e; font-size: min(4.4dvh,5.4vw); font-weight: 950; letter-spacing: .05em; transition: transform .15s; position: relative; white-space: nowrap }
+.primary svg { width: .76em; filter: drop-shadow(0 .08em #bb3925) }
+.primary::after { content: ""; position: absolute; left: .48em; top: .32em; width: .48em; height: .16em; border-radius: 50%; transform: rotate(-29deg); background: #ffe0ae }
+.hint { display: flex; gap: .3em; align-items: center; justify-content: center; margin-top: 2.6dvh; font-size: min(2.45dvh,3vw); text-shadow: 0 1.5px #fff6db; letter-spacing: .03em }
+.hint svg { width: 1.48em; transform: rotate(-15deg) }
+@media (hover: hover) {
+  .primary:hover, .round:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.06) }
+  #back:hover { color: var(--accent) }
+}
+.primary:active, .round:active { transform: translateY(3px) scale(.97) }
+#game:not([data-scene=home]) #maker { bottom: 19%; width: min(56dvh,39vw) }
+#game[data-scene=play] #mochi { animation-duration: .78s }
+#game[data-scene=play] #pot { animation: thump .78s ease-in-out infinite }
+#game[data-scene=play] #lamp { animation: light .78s infinite }
+#hud { position: absolute; inset: 3dvh 0 auto; font-size: clamp(14px,2.45vmin,32px) }
+.panel { border-radius: 2em; display: flex; align-items: center }
+.score { position: absolute; top: 0; left: 2.4vw; padding: .26em 1em .35em .6em; gap: .18em }
+#mini { width: 2.3em }
+.score b, .meter b { color: #db4730; font-size: 1.32em; margin-left: .18em; line-height: 1.2 }
+.meter { width: min(36vw,56dvh); margin: auto; padding: .4em 1.3em .8em; flex-direction: column; gap: .28em }
+.meter > div { width: 100%; display: flex; justify-content: space-between; align-items: center }
+.track { height: 1em; background: #e7c197; border: .12em solid #935333; border-radius: 5em; overflow: hidden }
+#fill { height: 100%; background: repeating-linear-gradient(120deg,#ff6a43 0 12px,#ff8350 12px 24px); border-radius: 1em; box-shadow: inset 0 .18em #ffcf90 }
+.visitor { position: absolute; width: clamp(78px,min(22dvh,17vw),280px); transform: translate(-50%,-50%); touch-action: none; cursor: pointer; padding: 0; z-index: 2 }
+.visitor .ham { transform: translateY(var(--hop)) rotate(var(--tilt)) }
+.visitor::before { width: 75%; left: 12% }
+.visitor.danger::before { opacity: 0 }
+.visitor.danger::after { content: "!"; font-size: clamp(23px,4vmin,56px); background: #ff482b; color: white; width: 1.4em; line-height: 1.4; border: .09em solid white; border-radius: 50%; position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); box-shadow: 0 .1em .25em #79331245; animation: alert .35s infinite alternate }
+.visitor.saved { pointer-events: none; animation: rescue .58s ease-in forwards }
+.visitor.saved::before { display: none }
+.visitor.caught { pointer-events: none; animation: caught .52s ease-out forwards }
+.visitor.caught::before { display: none }
+#game[data-scene=win] #mochi { animation: done .56s ease-out forwards }
+#game[data-scene=loss] #mochi { animation: none }
+#game[data-scene=results] { touch-action: auto }
+#game[data-scene=results] > :not(#results):not(#maker) { display: none }
+/* Keep the SVG gradients available to the result illustration. */
+#game[data-scene=results] #maker { opacity: 0 }
+#game[data-scene=results] #mochi { animation: none }
+#results { height: 100%; overflow-y: auto; background: #fff2cfbd; backdrop-filter: blur(5px); touch-action: pan-y pinch-zoom }
+.result-page { min-height: 100%; width: min(92%, 480px); margin: auto; padding: max(22px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 22px }
+.result-card { background: #fff9e5; border: 3px solid; border-radius: 30px; padding: 20px 5% 16px; box-shadow: inset 0 -6px #ffdfab, 0 5px #773a1b, 0 10px #763d1529 }
+#reward { width: clamp(80px,15dvh,132px); margin: auto }
+#result-title { font-size: clamp(25px,7vw,36px); margin: 4px auto; outline: none }
+#summary { font-size: clamp(14px,3.8vw,18px); text-wrap: balance; line-height: 1.6 }
+.stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; margin: 18px auto; border-block: 2px dashed #edc78b; padding: 12px 0 }
+.stats div + div { border-left: 2px solid #f3dcb4 }
+.stats dt { font-size: 14px }
+.stats dd { color: #b63b20; margin: 2px 0 0; font-size: clamp(16px,4.3vw,21px) }
+#retry { font-size: clamp(17px,5vw,23px); height: 2.7em; width: min(94%,310px) }
+#home { padding: 12px; margin-top: 10px; text-decoration: underline; text-underline-offset: .32em }
+.tips { text-align: left; line-height: 1.65; background: #fff8e6ed; border-radius: 20px; padding: 16px 21px; font-weight: 600; border: 2px solid #e9bf81 }
+.tips h3 { font-size: 17px; color: #9f371a; margin: 0 0 5px }
+.tips p { font-size: 16px; margin: 0 }
+#results a, #message a { font-size: 14px; color: #653821; text-underline-offset: .22em }
+#result-banner { font-size: 13px; color: #674732; background: #fff; padding: 8px 0; margin-top: 12px; border-radius: 6px }
+#banner-slot { width: min(100%, 320px); min-height: 50px; margin: 6px auto 0 }
+#result-banner:not([hidden]) + footer { margin-top: 134px }
+@media (max-height:520px) and (orientation:landscape) {
+  .result-page { width: min(95%,620px) }
+  .result-card { display: grid; grid-template-columns: 25% 1fr; align-items: center; padding: 10px 18px }
+  #reward { grid-row: 1 / 6; width: 90% }
+  #result-title { font-size: 24px }
+  .stats { width: 100%; margin: 8px 0; padding: 5px 0 }
+  .stats dd, #retry, #summary { font-size: 16px }
+  #home { margin: 5px auto 0; padding: 8px }
+}
+@keyframes caught { to { transform: translate(-50%,-39%) scale(.85) rotate(-16deg); clip-path: ellipse(60% 41% at 50% 30%) } }
+@keyframes done { 45% { transform: scale(.96,1.13) } 100% { transform: scale(1) } }
+.visitor.saved::after { content: '♥'; color: #fd5344; position: absolute; top: -15%; right: 5%; font-size: max(28px,6vmin); -webkit-text-stroke: 2px white; transform: rotate(15deg) }
+dialog { color: inherit; border: max(3px,.5vmin) solid; background: #fff8df; border-radius: 32px; padding: 0; width: min(90vw, 52dvh, 510px); min-width: min(350px,90vw); max-height: 94dvh; box-shadow: inset 0 -8px #ffdfab, 0 6px #773a1b, 0 14px 0 #47230a33; text-align: center; overflow: auto }
+dialog::backdrop { background: #54220b65; backdrop-filter: blur(4px) }
+.sheet { padding: 2.6dvh 6% 3.4dvh; font-size: clamp(15px,2.15vmin,22px) }
+#portrait { width: min(32%,15dvh); margin: auto }
+h2 { font-size: 1.95em; letter-spacing: .03em; margin: .15em auto .4em; color: #cb4428 }
+#message { font-weight: 700; line-height: 1.8; margin-bottom: 1.25em }
+#message strong { color: #d14529 }
+#next { font-size: 1.25em; min-width: 78%; height: 2.6em }
+#back { margin-top: 1.1em; padding: .25em .8em; text-decoration: underline; text-underline-offset: .3em }
+@keyframes steam { 0% { transform: translateY(35%) scale(.75) } 45% { opacity: .85 } 100% { transform: translateY(-42%) scale(1.05); opacity: 0 } }
+@keyframes knead { 0%,100% { transform: scale(1.01,.94) } 55% { transform: scale(.94,1.1) skewX(4deg) } 88% { transform: scale(1.03,.86) } }
+@keyframes thump { 0%, 70%,100% { transform: translateY(0) } 80% { transform: translateY(-2%) } 90% { transform: scaleY(.96) } }
+@keyframes light { 50% { fill: #77bf35 } }
+@keyframes blink { 0%, 46%, 51%, 100% { transform: scaleY(1) } 48%,49% { transform: scaleY(.08) } }
+@keyframes breathe { 0%,100% { transform: rotate(-1deg) } 50% { transform: rotate(1deg) } }
+@keyframes shine { 0%,100% { transform: scale(.78) rotate(-8deg) } 50% { transform: scale(1.1) rotate(8deg) } }
+@keyframes drift { to { transform: translate(18vw,110dvh) rotate(620deg) } }
+@keyframes alert { to { scale: 1.12 } }
+@keyframes rescue { 0% { transform: translate(-50%,-50%) } 40% { opacity: 1; transform: translate(-50%,-105%) rotate(12deg) } 100% { opacity: 0; transform: translate(-50%,-150%) scale(.5) rotate(-12deg) } }
+@media (max-aspect-ratio: 6/5) {
+  :root { --unit: .86vw }
+  h1 { top: 22%; width: min(90vw,95dvh) }
+  #game[data-scene=home] #maker { width: min(54vw,41dvh); bottom: 32% }
+  .mascot { z-index: 1; width: min(29vw,29dvh) }
+  .mascot.left { margin-left: -33vw }
+  .mascot.right { width: min(27vw,28dvh); margin-left: 33vw }
+  .twinkles { display: none }
+  .primary { font-size: min(5.5vw,4.5dvh) }
+  .hint { font-size: min(3.4vw,2.4dvh) }
+  .meter { margin-top: max(56px,9vmin); width: 58vw }
+  #game:not([data-scene=home]) #maker { width: min(51vw,49dvh); bottom: 20% }
+}
+@media (max-aspect-ratio: 3/4) {
+  #game { background-size: 117dvh 100% }
+  nav { right: 4vw }
+  h1 { top: 22%; transform: translate(-50%,-50%) scaleY(1.16) rotate(-3deg) }
+  #game[data-scene=home] #maker { width: min(66vw,34dvh); bottom: 40% }
+  .mascot.left, .mascot.right { bottom: 31%; width: min(36vw,23dvh); margin-left: -27vw }
+  .mascot.right { margin-left: 27vw }
+  .twinkles { display: block }
+  .spark { width: 6vw }
+  .spark:nth-child(1) { left: 10% }
+  .spark:nth-child(2) { left: 5% }
+  .spark:nth-child(3) { left: 80%; width: 5vw }
+  .spark:nth-child(4) { left: 88% }
+  .spark:nth-child(5) { left: 48%; top: 68%; width: 4vw }
+  .primary { font-size: min(6.6vw,4.3dvh); height: 2.6em }
+  .hint { font-size: min(3.7vw,2.4dvh); margin-top: 3dvh }
+  .meter { width: 86vw; margin-top: 62px }
+  #game:not([data-scene=home]) #maker { width: 62vw; bottom: 33% }
+  .visitor { width: 24vw }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .sheet { display: grid; grid-template-columns: 24% auto; gap: 2dvh 4%; align-items: center; padding: 4dvh 4% }
+  dialog { width: min(88vw,550px) }
+  #portrait { grid-row: 1/3; width: 100% }
+  h2, #message, #back { margin: 0 }
+  #next { grid-column: 1/-1 }
+  #back { grid-column: 1/-1 }
+  .round { width: 8dvh }
+  .visitor { width: 20dvh }
+  .score { left: 1vw }
+  .meter { width: max(37vw,230px); font-size: 12px }
+  #levels { width: min(94vw,113dvh); font-size: 3.2dvh; margin-bottom: 2dvh }
+  #levels button { height: 7.5dvh }
+  #start { font-size: 3.8dvh }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ham, .blink, #mochi, #pot, .spark, .petal, #steam i, .visitor.caught { animation: none !important }
+}
