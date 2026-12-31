@@ -111,9 +111,6 @@ h1 { width: calc(109 * var(--unit)); position: absolute; left: 50%; top: 21%; tr
 .tips h3 { font-size: 17px; color: #9f371a; margin: 0 0 5px }
 .tips p { font-size: 16px; margin: 0 }
 #results a, #message a { font-size: 14px; color: #653821; text-underline-offset: .22em }
-#result-banner { font-size: 13px; color: #674732; background: #fff; padding: 8px 0; margin-top: 12px; border-radius: 6px }
-#banner-slot { width: min(100%, 320px); min-height: 50px; margin: 6px auto 0 }
-#result-banner:not([hidden]) + footer { margin-top: 134px }
 @media (max-height:520px) and (orientation:landscape) {
   .result-page { width: min(95%,620px) }
   .result-card { display: grid; grid-template-columns: 25% 1fr; align-items: center; padding: 10px 18px }

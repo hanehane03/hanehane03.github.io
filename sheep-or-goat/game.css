@@ -156,7 +156,7 @@ kbd{font:inherit;font-size:.55em;background:#fff6d6;color:var(--ink);padding:.05
 #ready{background:#1a574238}
 #count{font-size:clamp(110px,27vmin,290px);color:#ffbc23;paint-order:stroke fill;-webkit-text-stroke:.09em #803309;text-shadow:0 .06em #733412;filter:drop-shadow(0 4px #fff)}
 #count.loading{font-size:clamp(24px,6vmin,56px);color:white}
-#result{background:#2c442533;padding:var(--gap)}
+#result{background:#2c442533;padding:var(--gap) min(var(--gap),3vw)}
 .panel{position:relative;text-align:center;color:var(--ink);background:linear-gradient(#fffcf0,#fff1bf);width:min(94vw,490px);padding:1.8em 1.4em 1.35em;border:5px solid #8c461d;box-shadow:inset 0 0 0 4px #ffc66d,0 5px #6e3719,0 12px 30px #39260d50;border-radius:1.65em;font-size:clamp(16px,2.5vmin,21px);max-width:96vw;max-height:88dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 dialog{margin:auto}
 dialog[open],#result:not([hidden]) .panel{animation:pop .22s ease-out}

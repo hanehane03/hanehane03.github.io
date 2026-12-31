@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4B8RRAP5XV6iMrzpshHram+maDQcTlZsH//85Gg6oFk='; style-src 'sha256-qAozGSEr4lLrAkiPBHpwpV56us3mua/wCKKb2TOFBcM='; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4B8RRAP5XV6iMrzpshHram+maDQcTlZsH//85Gg6oFk='; style-src 'self' 'sha256-qAozGSEr4lLrAkiPBHpwpV56us3mua/wCKKb2TOFBcM='; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'">
 <title>シャチ de スプラッシュ！｜よりみち。ゲーム広場</title>
 <meta name="description" content="星の中央で3回タップしてシャチをジャンプさせよう。水しぶきで何人ぬらせる？ 3連続パーフェクトで500人全員が空へ！ スマホとPCで遊べる無料ゲーム。">
 <meta name="referrer" content="no-referrer">
@@ -128,6 +128,7 @@ dialog::backdrop{background:#05264e88}
 @media(prefers-reduced-motion:reduce){#frameFX.blast{animation:none}}
 </style>
 
+<link rel="stylesheet" href="../result-banner.css">
 </head>
 <body>
 <main id="game">
@@ -178,6 +179,10 @@ dialog::backdrop{background:#05264e88}
     <div id="summary" aria-live="polite"></div>
     <div id="records"></div>
     <button id="replay" class="action"><svg><use href="#again"/></svg>もう一回！</button>
+    <aside id="result-banner" aria-label="広告" hidden>
+      <span>広告</span>
+      <div id="banner-slot"></div>
+    </aside>
   </section>
   <dialog id="info" class="panel">
     <h2>遊び方</h2>

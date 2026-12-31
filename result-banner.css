@@ -1,0 +1,51 @@
+/* Only the URL fragment #result-banner previews the empty slot.
+   The hidden attribute keeps it collapsed even if this stylesheet fails. */
+#result-banner {
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  min-width: 0;
+  margin: 152px auto 0;
+  grid-column: 1 / -1;
+  flex: none;
+  text-align: center;
+  font: 500 12px/1.5 system-ui, sans-serif;
+  letter-spacing: .05em;
+  color: #505a63;
+  background: #fff;
+  padding-block: 5px 0;
+  border-radius: 6px;
+}
+#result-banner[hidden] { display: none !important }
+#result-banner[hidden]:target { display: block !important }
+#banner-slot {
+  box-sizing: border-box;
+  margin-top: 4px;
+  width: 100%;
+  min-height: 50px;
+}
+#result-banner:target #banner-slot:empty {
+  border: 1px dashed #98a4b0;
+  border-radius: 4px;
+  background: repeating-linear-gradient(135deg,#f7f9fb 0 8px,#edf1f5 8px 16px);
+  display: grid;
+  place-items: center;
+}
+#result-banner:target #banner-slot:empty::before {
+  content: "バナー枠（プレビュー）";
+  font-size: 13px;
+}
+/* The mochi result already separates controls from the slot with a tip. */
+.result-page #result-banner { margin-top: 12px }
+#result-banner:is(:target, :not([hidden])) + footer { margin-top: 134px }
+/* Keep the two-column harvest result's buttons above the banner. */
+.compact #result #result-banner { grid-row: 5 }
+/* Short viewports must keep the whole result and its actions reachable. */
+:is(dialog#result, #result.panel):has(#result-banner:is(:target, :not([hidden]))) {
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+#result.panel:has(#result-banner:is(:target, :not([hidden]))) {
+  top: 50%;
+  max-height: 88dvh;
+}

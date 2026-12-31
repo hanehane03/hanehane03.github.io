@@ -10,6 +10,7 @@
 <title>ひつじ？やぎ？｜60秒の牧場クイズ</title>
 <link rel="icon" href="assets/sheep.webp">
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="../result-banner.css">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -88,6 +89,10 @@
       <p class="save-warning" hidden>この画面を閉じると記録が消えます。</p>
       <button class="wood" id="retry"><svg><use href="#play"/></svg>もう一度</button>
       <div class="result-links"><button class="cream" id="toHome">タイトル</button><button class="cream" id="records"><svg><use href="#bars"/></svg>ランキング</button></div>
+      <aside id="result-banner" aria-label="広告" hidden>
+        <span>広告</span>
+        <div id="banner-slot"></div>
+      </aside>
     </article>
   </section>
   <div id="effects" aria-hidden="true"></div>
