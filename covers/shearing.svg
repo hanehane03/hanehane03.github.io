@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 362" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1">
+   <stop stop-color="#ffec73"/><stop offset=".6" stop-color="#ffdb44"/><stop offset="1" stop-color="#ffbf24"/>
+  </linearGradient>
+  <linearGradient id="white" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".7" stop-color="#fffef4"/><stop offset="1" stop-color="#fff1cd"/>
+  </linearGradient>
+  <g id="mo">
+   <path d="M14 22 Q39 26 65 22 M9 53 Q34 58 56 54 M42 3 C40 27 24 69 39 83 C54 100 98 89 86 56"/>
+  </g>
+  <g id="ko">
+   <path d="M20 17 Q55 10 76 17 M14 57 C9 85 55 85 82 76"/>
+  </g>
+  <g id="sheep">
+    <path d="M49 48 Q70 47 82 40 C72 63 60 125 108 123 C154 121 149 65 142 33 Q157 58 174 66" transform="translate(0 184) rotate(-10 109 78)"/>
+    <path d="M16 61 C69 41 121 39 123 75 C126 105 91 118 58 117" transform="translate(198 161) rotate(-4 68 69)"/>
+    <g transform="translate(344 151) rotate(-3 70 73)">
+      <path d="M27 23 C28 61 11 121 61 123 Q94 124 117 90"/>
+      <path d="M0 0 l13 21 M53 -20 l13 21" transform="translate(77 25) scale(.64)"/>
+    </g>
+  </g>
+  <g id="cut">
+    <path d="M6 29 Q41 64 58 98 M57 17 Q49 76 6 124 M94 34 V83 M136 13 V116 Q136 135 106 129" transform="translate(493 153) rotate(6 70 70)"/>
+    <path d="M27 20 Q21 42 28 73 L45 56 M96 19 Q116 95 57 121" transform="translate(645 187) rotate(11 65 70)"/>
+  </g>
+  <g id="top">
+   <use xlink:href="#mo" transform="translate(188 60) rotate(-12 50 50)"/>
+   <use xlink:href="#ko" transform="translate(299 39) rotate(-5 50 50)"/>
+   <use xlink:href="#mo" transform="translate(408 35) rotate(4 50 50)"/>
+   <use xlink:href="#ko" transform="translate(520 47) rotate(11 50 50)"/>
+  </g>
+  <g id="lower"><use xlink:href="#sheep"/><use xlink:href="#cut"/></g>
+  <g id="outline">
+   <use xlink:href="#top" stroke-width="56"/><use xlink:href="#lower" stroke-width="70"/>
+  </g>
+  <g id="spark" stroke="#fffdf1" stroke-width="7" fill="#ffcf32"><path d="M0 -29 Q4 -5 22 0 Q5 4 0 29 Q-5 5 -22 0 Q-4 -4 0 -29Z"/></g>
+ </defs>
+ <use xlink:href="#outline" stroke="#78412a" opacity=".21" transform="translate(0 12)"/>
+ <use xlink:href="#outline" stroke="#fffdf0" transform="translate(0 7)"/>
+ <use xlink:href="#outline" stroke="#fffdf0"/>
+ <g stroke="#60341e">
+  <use xlink:href="#top" stroke-width="43" transform="translate(0 5)"/>
+  <use xlink:href="#top" stroke-width="43"/>
+  <use xlink:href="#lower" stroke-width="57" transform="translate(0 7)"/>
+  <use xlink:href="#lower" stroke-width="57"/>
+ </g>
+ <use xlink:href="#top" stroke="#ec8325" stroke-width="21" transform="translate(0 3)"/>
+ <use xlink:href="#top" stroke="url(#gold)" stroke-width="21" transform="translate(0 -1)"/>
+ <use xlink:href="#sheep" stroke="#f2be7d" stroke-width="36" transform="translate(0 5)"/>
+ <use xlink:href="#sheep" stroke="url(#white)" stroke-width="36" transform="translate(0 -2)"/>
+ <use xlink:href="#cut" stroke="#ec8325" stroke-width="30" transform="translate(0 4)"/>
+ <use xlink:href="#cut" stroke="url(#gold)" stroke-width="30" transform="translate(0 -2)"/>
+ <g stroke="#fff9cf" stroke-width="6">
+  <path d="M195 83 l4 -1 M222 58 l5 -2 M201 112 l5 -1 M269 112 v-2 M311 51 l19 -4 M311 92 l1 -5 M418 45 l5 1 M445 29 l4 1 M412 74 l4 1 M538 49 q9 0 18 2 M527 94 v-3"/>
+  <path d="M496 166 l6 6 M549 158 l-1 11 M588 178 v8 M635 159 v13 M674 193 l-5 16 M744 200 l1 14"/>
+ </g>
+ <use xlink:href="#spark" transform="translate(110 115) rotate(-10)"/>
+ <use xlink:href="#spark" transform="translate(67 160) scale(.57)"/>
+ <use xlink:href="#spark" transform="translate(765 110) rotate(12) scale(.75)"/>
+ <!-- The two scissor halves meet at the brass rivet. -->
+ <g transform="translate(683 106) rotate(36)" stroke="#fffdf1" stroke-width="20">
+   <path d="M-34 -84 Q-8 -74 7 6 L14 21 C48 12 49 62 20 57 Q1 54 10 23 L-7 2Z M34 -84 Q8 -74 -7 6 L-14 21 C-48 12 -49 62 -20 57 Q-1 54 -10 23 L7 2Z"/>
+   <g stroke="#60341e" stroke-width="7">
+    <path fill="#c4dce8" d="M-34 -84 Q-10 -78 7 0 L19 29 L10 31 L-8 2Z"/>
+    <path stroke="#fff" stroke-width="5" d="M-27 -72 L-12 -19"/>
+    <ellipse cx="24" cy="39" rx="18" ry="23" transform="rotate(-30 24 39)" fill="#ff6950"/>
+    <ellipse cx="24" cy="39" rx="6.5" ry="10" transform="rotate(-30 24 39)" fill="#fff8dc" stroke-width="4"/>
+    <path fill="#e8f4f4" d="M34 -84 Q10 -78 -7 0 L-19 29 L-10 31 L8 2Z"/>
+    <path stroke="#fff" stroke-width="6" d="M20 -53 L6 -16"/>
+    <ellipse cx="-24" cy="39" rx="18" ry="23" transform="rotate(30 -24 39)" fill="#ff6950"/>
+    <ellipse cx="-24" cy="39" rx="6.5" ry="10" transform="rotate(30 -24 39)" fill="#fff8dc" stroke-width="4"/>
+    <circle r="10" fill="#ffca40" stroke-width="5"/><circle cx="-2" cy="-3" r="3" fill="white" stroke="none"/>
+   </g>
+ </g>
+</svg>
